@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="100%" role="img">
+  <title>锂电池供电自动音频播放装置接线示意</title>
+  <desc>锂电池同时给 IP5306 与 STM32 供电；IP5306 升压 5V 给 DFPlayer；STM32 用 PA0 维持电源、PA2 触发播放、PA3 读取播放状态；所有 GND 共地。</desc>
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --panel: #FFFFFF;
+      --border: #5F5E5A;
+      --text: #2C2C2A;
+      --muted: #5F5E5A;
+      --power: #BA7517;
+      --keepalive: #0F6E56;
+      --trigger: #185FA5;
+      --status: #534AB7;
+      --hair: #D3D1C7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1E1E1C;
+        --panel: #262624;
+        --border: #888780;
+        --text: #F1EFE8;
+        --muted: #B4B2A9;
+        --power: #EF9F27;
+        --keepalive: #5DCAA5;
+        --trigger: #85B7EB;
+        --status: #AFA9EC;
+        --hair: #444441;
+      }
+    }
+    .th { font: 500 14px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--text); }
+    .ts { font: 400 12px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--muted); }
+    .lp { fill: var(--power); }
+    .lk { fill: var(--keepalive); }
+    .lt { fill: var(--trigger); }
+    .ls { fill: var(--status); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="400" fill="var(--bg)"/>
+
+  <rect x="40" y="60" width="130" height="64" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="th" x="105" y="84" text-anchor="middle" dominant-baseline="central">锂电池 3.7V</text>
+  <text class="ts" x="105" y="104" text-anchor="middle" dominant-baseline="central">总正极经开关</text>
+
+  <rect x="230" y="60" width="150" height="64" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="th" x="305" y="84" text-anchor="middle" dominant-baseline="central">IP5306</text>
+  <text class="ts" x="305" y="104" text-anchor="middle" dominant-baseline="central">升压 5V · KEY</text>
+
+  <rect x="490" y="60" width="150" height="64" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="th" x="565" y="84" text-anchor="middle" dominant-baseline="central">DFPlayer Mini</text>
+  <text class="ts" x="565" y="104" text-anchor="middle" dominant-baseline="central">IO1 · BUSY · 喇叭</text>
+
+  <rect x="230" y="250" width="200" height="76" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="th" x="330" y="278" text-anchor="middle" dominant-baseline="central">STM32F030C8T6</text>
+  <text class="ts" x="330" y="300" text-anchor="middle" dominant-baseline="central">PA0 / PA2 / PA3</text>
+
+  <path d="M170 84 L230 84" fill="none" stroke="var(--power)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts lp" x="200" y="72" text-anchor="middle" dominant-baseline="central">BAT+</text>
+
+  <path d="M380 84 L490 84" fill="none" stroke="var(--power)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts lp" x="435" y="72" text-anchor="middle" dominant-baseline="central">OUT 5V</text>
+
+  <path d="M170 108 L200 108 L200 288 L230 288" fill="none" stroke="var(--power)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts lp" x="196" y="230" text-anchor="end" dominant-baseline="central">BAT+ → VIN</text>
+
+  <path d="M275 250 L275 124" fill="none" stroke="var(--keepalive)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts lk" x="283" y="180" text-anchor="start" dominant-baseline="central">PA0 → KEY</text>
+
+  <path d="M430 276 L465 276 L465 140 L530 140 L530 124" fill="none" stroke="var(--trigger)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts lt" x="471" y="214" text-anchor="start" dominant-baseline="central">PA2 → IO1</text>
+
+  <path d="M600 124 L600 310 L420 310 L420 326" fill="none" stroke="var(--status)" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text class="ts ls" x="428" y="296" text-anchor="start" dominant-baseline="central">BUSY → PA3</text>
+
+  <path d="M40 360 L640 360" fill="none" stroke="var(--hair)" stroke-width="0.5"/>
+  <text class="ts" x="340" y="348" text-anchor="middle" dominant-baseline="central">所有 GND 共地：电池负极 · IP5306 GND · STM32 GND · DFPlayer GND</text>
+</svg>
